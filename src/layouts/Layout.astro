@@ -1,10 +1,13 @@
 ---
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = "Senior Backend Engineer helping startups build and scale their products. Golang, PostgreSQL, and distributed systems." } = Astro.props;
+const { title, description = "Senior AI-native backend engineer helping startups build and scale their products. Golang, PostgreSQL, and distributed systems." } = Astro.props;
 ---
 
 <!doctype html>
@@ -36,7 +39,6 @@ const { title, description = "Senior Backend Engineer helping startups build and
     </script>
   </head>
   <body>
-    <div class="bg-gradient"></div>
     <slot />
 
     <script>
@@ -91,7 +93,3 @@ const { title, description = "Senior Backend Engineer helping startups build and
     </script>
   </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-</style>

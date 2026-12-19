@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "astro": "^5.16.6"
   }
 }

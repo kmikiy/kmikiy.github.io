@@ -1,334 +1,190 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 
-const projects = [
-  {
-    name: "SpotMenu",
-    description:
-      "Spotify and Apple Music in your macOS menu bar. Native SwiftUI with live album art and global keyboard shortcuts.",
-    url: "https://kmikiy.github.io/SpotMenu/",
-    icon: "/images/spotmenu-icon.png",
-    tags: ["macOS", "SwiftUI", "Open Source"],
-  },
-  {
-    name: "Time",
-    description:
-      "Track time zones, join meetings, and never miss a beat. Native macOS menu bar app for managing time zones and calendar events.",
-    url: "https://menubartime.com",
-    icon: "/images/time-icon.png",
-    tags: ["macOS", "SwiftUI", "Productivity"],
-  },
-  {
-    name: "Wallz",
-    description:
-      "Photorealistic 3D virtual tours from blueprints. Help real estate developers showcase properties before construction.",
-    url: "https://wallz.io",
-    icon: "/images/wallz-icon.svg",
-    tags: ["3D", "Real Estate", "SaaS"],
-    iconBorder: true,
-  },
+const email = "mailto:m.kristyan@gmail.com";
+const linkedin = "https://linkedin.com/in/miklos-kristyan";
+const github = "https://github.com/kmikiy";
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+/** The hero shows one at a time. Each has a 900px square and a tiny copy that lights the page. */
+const shots = [
+  { id: "spotmenu", name: "SpotMenu", alt: "SpotMenu’s player, with the controls on a pane of glass over the album cover" },
+  { id: "time", name: "Time", alt: "Time’s menu bar window, with the time in three cities and a slider to look ahead" },
+  { id: "konyvelve", name: "Könyvelve", alt: "Könyvelve.hu’s dashboard, with this year’s income, tax limits and what is left after tax" },
+  { id: "wallz", name: "Wallz", alt: "A rendered living room from a Wallz virtual tour, with a view over a river" },
+];
+
+const stack = [
+  ["Backend", "Go, Node.js, NestJS, REST and GraphQL APIs, distributed systems"],
+  ["Data and messaging", "PostgreSQL, MySQL, MongoDB, Redis, Kafka, RabbitMQ, SQS"],
+  ["Cloud and delivery", "AWS, Docker, GitHub Actions, CircleCI, Heroku, Grafana, Splunk"],
+  ["AI", "Agentic engineering every day with Claude Code, MCP, subagents and custom skills, plus the OpenAI API"],
+  ["Web", "TypeScript, React, Next.js"],
+  ["Mac and iOS", "Swift, SwiftUI, UIKit, XCTest"],
 ];
 ---
 
 <Layout title="Miklós Kristyán - Software Developer">
-  <header class="header">
-    <div class="container header-content">
-      <div class="logo">
-        <span class="logo-short">MK</span>
-        <span class="logo-full">Miklós Kristyán</span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="#main">
+        <img src="/favicon.svg" alt="" width="28" height="28" />Miklós Kristyán
+      </a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href={linkedin} {...external}>LinkedIn</a></li>
+        <li><a href={github} {...external}>GitHub</a></li>
+      </ul>
+      <div class="extras">
+        <ThemeToggle />
+        <a class="button small" href={email}>Email me</a>
       </div>
-      <ThemeToggle />
-    </div>
+    </nav>
   </header>
 
-  <main class="main">
-    <section class="hero container">
-      <div class="hero-content glass">
-        <h1 class="name">Miklós Kristyán</h1>
-        <p class="role">Senior Backend Engineer</p>
-        <p class="tagline">Helping startups go from zero to production</p>
-        <p class="credential">MSc Computer Engineering</p>
-        <div class="tech-stack">
-          <span class="tech">Go</span>
-          <span class="tech">PostgreSQL</span>
-          <span class="tech">AWS</span>
-          <span class="tech">React</span>
-          <span class="tech">NestJS</span>
-          <span class="tech">Swift</span>
-          <span class="tech">macOS</span>
+  <main id="main">
+    <section class="hero">
+      <div class="light" aria-hidden="true">
+        {shots.map(({ id }) => <img src={`/images/${id}-light.webp`} data-shot={id} alt="" />)}
+      </div>
+      <div class="wrap">
+        <div class="pitch">
+          <h1>
+            Miklós Kristyán.
+            <span>Senior <span style="white-space: nowrap">AI-native</span> backend engineer, helping startups go from zero to production.</span>
+          </h1>
+          <div class="actions">
+            <a class="button" href={email}>Email me</a>
+            <a class="button plain" href={linkedin} {...external}>LinkedIn</a>
+            <a class="button plain" href={github} {...external}>GitHub</a>
+          </div>
         </div>
-        <div class="social-links">
-          <a
-            href="https://linkedin.com/in/mikl%C3%B3s-kristy%C3%A1n-77a8a943"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-              ></path>
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            href="https://github.com/kmikiy"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-              ></path>
-            </svg>
-            GitHub
-          </a>
-          <a href="mailto:m.kristyan@gmail.com" class="social-link">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              ></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            Email
-          </a>
+        <div class="showcase">
+          <div class="shots">
+            {shots.map(({ id, alt }) => (
+              <img src={`/images/${id}.webp`} data-shot={id} alt={alt} width="900" height="900" />
+            ))}
+          </div>
+          <fieldset class="switch">
+            <legend class="sr">Project to show</legend>
+            {shots.map(({ id, name }, i) => (
+              <label><input type="radio" name="shot" value={id} checked={i === 0} /><span>{name}</span></label>
+            ))}
+          </fieldset>
         </div>
       </div>
     </section>
 
-    <section class="projects container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        {projects.map((project) => <ProjectCard {...project} />)}
+    <section class="facts wrap" aria-label="Facts">
+      <p><strong>300,000+</strong> downloads of SpotMenu</p>
+      <p><strong>3,100+</strong> stars on GitHub</p>
+      <p><strong>MSc</strong> Computer Science</p>
+    </section>
+
+    <section class="wrap" id="projects">
+      <h2>
+        Things I’ve built.
+        <span>Two live in your Mac’s menu bar, one does the books, and one shows you homes before they exist.</span>
+      </h2>
+      <div class="bento">
+        <article class="wide">
+          <div class="text">
+            <h3><a href="https://kmikiy.github.io/SpotMenu/" {...external}>SpotMenu</a></h3>
+            <p>Spotify and Apple Music in your macOS menu bar. Native SwiftUI with live album art and global keyboard shortcuts. Open source.</p>
+          </div>
+          <video
+            src="/images/spotmenu-live.mp4" poster="/images/spotmenu-live.webp" width="1280" height="920"
+            muted loop playsinline preload="none"
+            aria-label="SpotMenu opens from the menu bar, skips songs and closes again"
+          ></video>
+          <button class="pause" type="button" aria-label="Pause the video" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="bars" d="M4 3h3v10H4zM9 3h3v10H9z"></path><path class="tri" d="M4.5 2.8 13 8l-8.5 5.2z"></path></svg>
+          </button>
+        </article>
+
+        <article class="time">
+          <div class="text">
+            <h3><a href="https://menubartime.com" {...external}>Time</a></h3>
+            <p>Track time zones, join meetings, and never miss a beat. A native macOS menu bar app, in SwiftUI.</p>
+          </div>
+          <div class="stage">
+            <img src="/images/time-calendar.webp" alt="Time’s list of upcoming events, with a button to join the current meeting" width="764" height="946" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="konyvelve">
+          <div class="text">
+            <h3><a href="https://konyvelve.hu" {...external}>Könyvelve.hu</a></h3>
+            <p>Online accounting for businesses in Hungary. Tax returns, payroll and annual reports on time, for a fixed monthly fee.</p>
+          </div>
+          <div class="stage">
+            <img src="/images/konyvelve-laptop.webp" alt="Könyvelve.hu’s dashboard on a laptop, with income, upcoming payments and monthly revenue" width="1400" height="970" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="wallz">
+          <div class="text">
+            <h3><a href="https://wallz.io" {...external}>Wallz</a></h3>
+            <p>Photorealistic 3D virtual tours from blueprints. Helps real estate developers showcase properties before construction.</p>
+          </div>
+          <img src="/images/wallz-room.webp" alt="A rendered apartment with a dark sofa and floor-to-ceiling windows over a river" width="1200" height="950" loading="lazy" />
+        </article>
+      </div>
+    </section>
+
+    <section class="stack" id="stack">
+      <div class="wrap">
+        <h2>
+          From the database to the menu bar.
+          <span>Ten-plus years of backend, and the tools I build with.</span>
+        </h2>
+        <div class="tools">
+          {stack.map(([name, tools]) => <div><h3>{name}</h3><p>{tools}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <h2>Going from zero to production?</h2>
+        <a class="button" href={email}>Email me</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-content">
+  <footer>
+    <div class="wrap">
       <p>&copy; {new Date().getFullYear()} Miklós Kristyán</p>
+      <ul>
+        <li><a href={linkedin} {...external}>LinkedIn</a></li>
+        <li><a href={github} {...external}>GitHub</a></li>
+        <li><a href={email}>Email</a></li>
+      </ul>
     </div>
   </footer>
 </Layout>
 
-<style>
-  .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 16px 0;
-  }
+<script>
+  const video = document.querySelector("video")!;
+  const button = document.querySelector(".pause")!;
+  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible = false;
 
-  .header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    position: relative;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 10px 16px;
-    cursor: default;
-    min-width: 52px;
-    transition: min-width 0.2s ease;
-  }
-
-  .logo-short {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .logo-full {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    width: 0;
-    overflow: hidden;
-    opacity: 0;
-    border-right: 2px solid var(--color-text);
-  }
-
-  .logo:hover {
-    min-width: 195px;
-  }
-
-  .logo:hover .logo-short {
-    visibility: hidden;
-  }
-
-  .logo:hover .logo-full {
-    opacity: 1;
-    animation:
-      typewriter 0.5s steps(16) forwards,
-      blink 0.6s step-end infinite;
-  }
-
-  @keyframes typewriter {
-    from {
-      width: 0;
-    }
-    to {
-      width: 148px;
-    }
-  }
-
-  @keyframes blink {
-    50% {
-      border-color: transparent;
-    }
-  }
-
-  .main {
-    padding-top: 120px;
-    padding-bottom: 80px;
-  }
-
-  .hero {
-    margin-bottom: 80px;
-  }
-
-  .hero-content {
-    padding: 48px;
-    text-align: center;
-  }
-
-  .name {
-    font-size: 2.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 4px;
-  }
-
-  .role {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-accent);
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .tagline {
-    font-size: 1.125rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 12px;
-  }
-
-  .credential {
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary);
-    opacity: 0.6;
-    margin-bottom: 16px;
-  }
-
-  .tech-stack {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-  }
-
-  .tech {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    background: var(--color-border);
-    border-radius: 6px;
-    color: var(--color-text-secondary);
-  }
-
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .social-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    color: var(--color-text);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: all var(--transition);
-  }
-
-  .social-link:hover {
-    background: var(--color-border);
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-
-  .section-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 24px;
-    color: var(--color-text);
-  }
-
-  .projects-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .footer {
-    padding: 24px 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .footer-content {
-    text-align: center;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-  }
-
-  @media (max-width: 640px) {
-    .name {
-      font-size: 2rem;
-    }
-
-    .hero-content {
-      padding: 32px 24px;
-    }
-
-    .social-links {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .social-link {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-</style>
+  const update = () => {
+    button.setAttribute("aria-pressed", String(paused));
+    if (visible && !paused) video.play().catch(() => {});
+    else video.pause();
+  };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(video);
+  button.addEventListener("click", () => {
+    paused = !paused;
+    update();
+  });
+</script>

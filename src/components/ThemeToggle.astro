@@ -25,24 +25,16 @@
 
 <style>
   .theme-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    cursor: pointer;
-    color: var(--color-text);
-    transition: all var(--transition);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    transition: background 0.2s;
   }
 
   .theme-toggle:hover {
-    transform: scale(1.05);
-    box-shadow: var(--glass-shadow);
+    background: var(--hairline);
   }
 
   .icon {
