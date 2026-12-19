@@ -72,9 +72,9 @@ main::after {
 }
 
 h1, h2 { font-weight: 420; letter-spacing: -0.028em; line-height: 1.12; text-wrap: balance; }
-h1 { font-size: clamp(2.35rem, 4.4vw, 3.6rem); }
+h1 { font-size: clamp(2.35rem, 5.2vw, 4.4rem); }
 h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); max-width: 24em; }
-h1 span, h2 span { color: var(--soft); }
+h2 span { color: var(--soft); }
 h3 { font-size: 1.28rem; font-weight: 480; letter-spacing: -0.015em; line-height: 1.25; }
 
 .button {
@@ -103,6 +103,8 @@ nav ul a:hover { color: var(--link); }
 .hero { position: relative; overflow: clip; margin-top: -61px; padding: 109px 0 72px; }
 .hero > .wrap { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 48px; min-height: 520px; }
 .pitch { max-width: 600px; }
+.role { margin-top: 14px; font-size: clamp(1.3rem, 2.3vw, 1.9rem); font-weight: 450; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+.promise { margin-top: 14px; color: var(--soft); font-size: 1.2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 /* The project on show, as light */
